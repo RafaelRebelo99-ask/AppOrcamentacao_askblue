@@ -1,4 +1,4 @@
-function SkeletonBlock({ width = '100%', height = '1.5rem' }) {
+function SkeletonBlock({ width = '100%', height = '2rem' }) {
   return (
     <div
       className="skeleton"
@@ -16,7 +16,7 @@ export default function OportunidadeRowSkeleton() {
     <tr>
       {/* ID */}
       <td>
-        <SkeletonBlock width="30%" />
+        <SkeletonBlock />
       </td>
 
       {/* Título */}
@@ -26,12 +26,12 @@ export default function OportunidadeRowSkeleton() {
 
       {/* Estado */}
       <td>
-        <SkeletonBlock width="60%" />
+        <SkeletonBlock />
       </td>
 
       {/* Cliente */}
       <td>
-        <SkeletonBlock width="70%"/>
+        <SkeletonBlock/>
       </td>
 
       {/* Categoria */}
@@ -41,19 +41,19 @@ export default function OportunidadeRowSkeleton() {
 
       {/* Prazo da proposta */}
       <td>
-        <SkeletonBlock />
+        <SkeletonBlock width="50%"/>
       </td>
 
       {/* Data pretendida */}
       <td>
-        <SkeletonBlock width="60%"/>
+        <SkeletonBlock/>
       </td>
 
       {/* Ações */}
       <td>
         <div className="row align-center">
           <SkeletonBlock />
-          <SkeletonBlock />
+          <SkeletonBlock width="25%"/>
         </div>
       </td>
     </tr>

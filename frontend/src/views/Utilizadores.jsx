@@ -4,6 +4,8 @@ import Filters from '../components/Filters';
 import UtilizadorForm from '../components/utilizadores/UtilizadorForm';
 import UtilizadorRow from '../components/utilizadores/UtilizadorRow';
 import useUtilizadores from '../controllers/useUtilizadores';
+import Icon from '../components/Icon';
+import { UserPlusCorner } from '@coolicons/react';
 
 const filtros = [
   { label: 'Todos', value: 'Todos' },
@@ -57,7 +59,7 @@ export default function Utilizadores() {
           onClick={handleAbrirForm}
           disabled={formAberto}
         >
-          <i className="bi bi-person-plus"></i>Novo utilizador
+          <Icon icon={UserPlusCorner}/>Novo utilizador
         </button>
       </div>
 
@@ -76,35 +78,36 @@ export default function Utilizadores() {
       {sucesso && <p className="mb-05" role="status">{sucesso}</p>}
       {erro && <p className="error mb-05">{erro}</p>}
       {loading && <p>A carregar utilizadores...</p>}
-
-      <table className="table utilizadores" hidden={loading}>
-        <thead>
-          <tr className="header">
-            <th>Nome</th>
-            <th>Email</th>
-            <th>Função</th>
-            <th></th>
-          </tr>
-        </thead>
-
-        <tbody>
-          {utilizadoresFiltrados.length > 0 ? (
-            utilizadoresFiltrados.map(utilizador => (
-              <UtilizadorRow
-                key={utilizador.id}
-                utilizador={utilizador}
-                emCurso={idEmCurso === utilizador.id}
-                onApagar={handleApagar}
-                onEditar={handleAbrirEdicao}
-              />
-            ))
-          ) : (
-            <tr>
-              <td>Não existem utilizadores com esta função.</td>
+      <div className="table-container">
+        <table className="table utilizadores" hidden={loading}>
+          <thead>
+            <tr className="header">
+              <th>Nome</th>
+              <th>Email</th>
+              <th>Função</th>
+              <th>Ações</th>
             </tr>
-          )}
-        </tbody>
-      </table>
+          </thead>
+
+          <tbody>
+            {utilizadoresFiltrados.length > 0 ? (
+              utilizadoresFiltrados.map(utilizador => (
+                <UtilizadorRow
+                  key={utilizador.id}
+                  utilizador={utilizador}
+                  emCurso={idEmCurso === utilizador.id}
+                  onApagar={handleApagar}
+                  onEditar={handleAbrirEdicao}
+                />
+              ))
+            ) : (
+              <tr>
+                <td>Não existem utilizadores com esta função.</td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
     </Layout>
   )
 }
